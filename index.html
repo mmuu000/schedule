@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>جدول ديسمبر 2026</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--card:#f4f5f7;--L:#ffd95a;--N:#3b4a8f;--B:#8e5bd1;--X:#e3e5e8;--bd:#d0d3d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#eee;--card:#23272c;--X:#2f343a;--bd:#3d434a}}
+body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+h1{font-size:20px;margin:4px 0 10px}.leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:6px 10px;border-radius:20px;font-size:14px;font-weight:600}
+.L{background:var(--L);color:#222}.N{background:var(--N);color:#fff}.B{background:var(--B);color:#fff}.X{background:var(--X);color:var(--fg)}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:14px}
+select{width:100%;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);margin:6px 0}
+.list div{display:flex;justify-content:space-between;padding:7px 10px;margin:4px 0;border-radius:8px;font-size:15px}
+.sec{font-weight:700;margin-top:8px}
+.wrap{overflow-x:auto;border-radius:10px}
+table{border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--bd);text-align:center;min-width:64px;font-weight:600;height:30px;padding:0}
+td.n,th.n{position:sticky;right:0;background:var(--bg);min-width:96px;font-weight:700;z-index:1;padding:0 6px;text-align:right}
+th{background:var(--card)}th small{display:block;font-weight:600;font-size:12px}
+</style></head><body>
+<h1>📅 جدول شهر ديسمبر 2026</h1>
+<div class="leg"><span class="chip L">☀️ نهار</span><span class="chip N">🌙 ليل</span><span class="chip B">☀️🌙 نهار + ليل</span><span class="chip X">✖ إجازة</span></div>
+<div class="card"><b>🔎 مين شغال يوم؟</b><input id="q" inputmode="numeric" placeholder="اكتب اليوم أو التاريخ (مثال: 7 أو 7/12/2026)" style="width:100%;box-sizing:border-box;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);margin:8px 0"><div id="res"></div></div>
+<div class="wrap"><table id="t"></table></div>
+<script>
+const names=["محمد ابراهيم","عمر محمد","مصطفى محمد","محمود أحمد","نور","محمد سمير","مصطفى أحمد","أحمد عبدالحفيظ","إسلام ثابت","محمد أحمد","ابراهيم محسن","هدير عبدالعزيز","عزيزة","مريم","ولاء","رانيا","إسراء","أحمد صلاح","محمد صلاح"];
+const raw=["LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL","LBLBXLNLBLBXLNXBLBXLXLBLBXLXLBL","BLBXBBLBLBLBBLBBXBLBLXNBLBLBLBL","BLBLBXLBLBLBLXBLBXLBLBXLBLBXLBL","NBLNXBBNXBNBLNBNNXNBLNXNBLNNBNL","XBXBXBNXBXBXBXBXBXBXXBXBXBXNXBX","XNXNXNBXNXNXNXNXNXNXNXXNXNXNXNX","BXBXLBLBXBXNXBXBLXBXBXBXNBXBXBX","XNNNLNXXXXXXXLXXXXXLXNLXXNNNXNX","XXBXBXBXBXBXBXXBXBXBXBXBXBXBXXB","LBLBLBXLBXLBLBXLBLBXBXBLBLBXXLB","NLNLNLNLNNNNLNLNLNLNLNLNLNLNNNN","BBXBXBXBXBXBXBXBXBXBXBXBXBXBXBX","LXLLLLLLLLLLLLLLLLLLLLLLLLLLLXL","XLNLNXLLLNLNXLBLNLBXLNLNLNXLBLN","LBNLBXXNBNXNNXBNBXBNXNXLBXNLXXX","XXLBXLNXXLBXLNXXBXXNNXLXLNXNXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXBX","LXLXLLLLXLXLLLLXLXLLLLXLXLXLLLX"];
+const R2=["L".repeat(31),"LBLXLXBL"+"BLXLXBLBXN"+"LXBLBLNLXB"+"LBL","BLBLBBLB"+"LBLNBXBLBL"+"BBLBLBLBBX"+"BLB","BLBLXBLB"+"LBLXBLBLBL"+"XBLBLBLXBL"+"BLB","LBNBBXNL"+"BNNBXNLBNB"+"BXNLBNBBXN"+"LBN","XBXNBXBX"+"BXXBXBXBXN"+"BXBXBXNBXB"+"XBX","XNXBNXNX"+"NXBNXNXNXB"+"NXNXNXBNXN"+"XNX","BXBXBNXB"+"XBXBXLBXBX"+"BNXBXBLBLX"+"BXB","NXXXNLNN"+"XLNLLXXXLX"+"XXXXXXXNLN"+"NNX","BXXBXBXB"+"XXBXBXBXXB"+"XBXBXXBXBX"+"BXX","LBLBBLBX"+"BXXBLBLBLX"+"BLBXBLXBLB"+"LBL","NLNNNLNL"+"NLNLNLNLNL"+"XLNNNLNLNL"+"NLN","XBBXXBBX"+"BBXXBBXBBX"+"XBBXBBXXBB"+"XBB","LX"+"L".repeat(27)+"XL","NLBLXNLN"+"LNLXBLNLBL"+"XNLNLLLXNL"+"NLX","XXXLLNXB"+"LXBNBXBXBX"+"NBXNBNXXBL"+"NBL","XXXNLXBL"+"XNNLXBXXXN"+"LXBLXXNLXB"+"LXX","XB"+"X".repeat(29),"LXLXLLXX"+"XLLLLXLXLL"+"LLXLXLLLLX"+"LXL"];
+const S=R2.map(r=>r.split(""));
+const lab={L:"☀️ نهار",N:"🌙 ليل",B:"☀️🌙 نهار + ليل",X:"✖ إجازة"},sh={L:"نهار",N:"ليل",B:"نهار<br>+ ليل",X:"إجازة"};
+const wd=["الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد","الإثنين"];const dn=i=>wd[i%7];
+let h="<tr><th class='n'>الاسم</th>";for(let i=0;i<31;i++)h+=`<th>${i+1}<small>${dn(i)}</small></th>`;h+="</tr>";
+names.forEach((n,i)=>{h+=`<tr><td class="n">${n}</td>`+S[i].map(c=>`<td class="${c}">${sh[c]}</td>`).join("")+"</tr>"});
+t.innerHTML=h;
+const now=new Date();q.value=(now.getFullYear()==2026&&now.getMonth()==11)?now.getDate():1;
+function show(){const m=q.value.match(/\d+/);let k=m?+m[0]:0;if(k<1||k>31){res.innerHTML='<div class="sec">اكتب رقم يوم من 1 إلى 31</div>';return}k--;
+const ch=n=>{const c=S[names.indexOf(n)][k];return `<span class="chip ${c}">${n}${c=='B'?' (نهار + ليل)':''}</span>`};
+const box=(t,a)=>`<div class="sec">${t} (${a.length})</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${a.map(ch).join('')||'—'}</div>`;
+const day=names.filter((_,i)=>'LB'.includes(S[i][k])),night=names.filter((_,i)=>'NB'.includes(S[i][k]));
+res.innerHTML=`<div style="font-size:16px;font-weight:700;margin:4px 0">${dn(k)} ${k+1} ديسمبر 2026</div>`+box('☀️ نهار',day)+box('🌙 ليل',night);}
+q.oninput=show;show();
+</script></body></html>
