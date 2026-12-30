@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>جدول يناير 2027</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>جداول يناير 2027</title>
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--card:#f4f5f7;--L:#ffd95a;--N:#3b4a8f;--B:#8e5bd1;--X:#e3e5e8;--bd:#d0d3d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#eee;--card:#23272c;--X:#2f343a;--bd:#3d434a}}
@@ -14,15 +14,31 @@ select{width:100%;font-size:17px;padding:10px;border-radius:10px;border:1px soli
 table{border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--bd);text-align:center;min-width:64px;font-weight:600;height:30px;padding:0}
 td.n,th.n{position:sticky;right:0;background:var(--bg);min-width:96px;font-weight:700;z-index:1;padding:0 6px;text-align:right}
 th{background:var(--card)}th small{display:block;font-weight:600;font-size:12px}
+:root{--ac:#2f6fed;--hi:#fff3b0}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--hi:#5a4b00}}
+h2{font-size:16px;margin:16px 0 6px;color:var(--ac)}
+.ad{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ah{font-weight:700;font-size:16px;margin-bottom:6px}.ah small{font-weight:400;opacity:.7;margin-inline-start:6px}
+.an{display:flex;gap:8px;flex-wrap:wrap}.an span{padding:6px 12px;border-radius:20px;background:var(--bg);border:1px solid var(--bd);font-size:15px}
+.an span.m{background:var(--hi);font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:16px;font-weight:700;font-family:inherit}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 </style></head><body>
+<div class="tabs"><button id="b1" class="on" onclick="tab(1)">📅 جدول الشغل</button><button id="b2" onclick="tab(2)">🩺 جدول التخدير</button></div>
+<div id="p1">
 <h1>📅 جدول شهر يناير 2027</h1>
 <div class="leg"><span class="chip L">☀️ نهار</span><span class="chip N">🌙 ليل</span><span class="chip B">☀️🌙 نهار + ليل</span><span class="chip X">✖ إجازة</span></div>
 <div class="card"><b>🔎 مين شغال يوم؟</b><input id="q" inputmode="numeric" placeholder="اكتب اليوم أو التاريخ (مثال: 7 أو 7/12/2026)" style="width:100%;box-sizing:border-box;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);margin:8px 0"><div id="res"></div></div>
 <div class="wrap"><table id="t"></table></div>
+</div>
+<div id="p2" style="display:none">
+<h1>🩺 جدول التخدير - يناير 2027</h1>
+<select id="f"><option value="">كل الأسماء</option></select>
+<div id="o"></div>
+</div>
 <script>
 const names=["محمد ابراهيم","عمر محمد","مصطفى محمد","محمود أحمد","نور","محمد سمير","مصطفى أحمد","أحمد عبدالحفيظ","إسلام ثابت","محمد أحمد","ابراهيم محسن","أحمد صلاح","محمد صلاح","هدير عبدالعزيز","عزيزة محمد","مريم","ولاء","رانيا","إسراء"];
 const raw=["LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL","LBLBXLNLBLBXLNXBLBXLXLBLBXLXLBL","BLBXBBLBLBLBBLBBXBLBLXNBLBLBLBL","BLBLBXLBLBLBLXBLBXLBLBXLBLBXLBL","NBLNXBBNXBNBLNBNNXNBLNXNBLNNBNL","XBXBXBNXBXBXBXBXBXBXXBXBXBXNXBX","XNXNXNBXNXNXNXNXNXNXNXXNXNXNXNX","BXBXLBLBXBXNXBXBLXBXBXBXNBXBXBX","XNNNLNXXXXXXXLXXXXXLXNLXXNNNXNX","XXBXBXBXBXBXBXXBXBXBXBXBXBXBXXB","LBLBLBXLBXLBLBXLBLBXBXBLBLBXXLB","NLNLNLNLNNNNLNLNLNLNLNLNLNLNNNN","BBXBXBXBXBXBXBXBXBXBXBXBXBXBXBX","LXLLLLLLLLLLLLLLLLLLLLLLLLLLLXL","XLNLNXLLLNLNXLBLNLBXLNLNLNXLBLN","LBNLBXXNBNXNNXBNBXBNXNXLBXNLXXX","XXLBXLNXXLBXLNXXBXXNNXLXLNXNXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXBX","LXLXLLLLXLXLLLLXLXLLLLXLXLXLLLX"];
-const R2=["LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL","NLXBLBLLLXBLBLNLXBLBLLLXBLBLNLX","LBBLBLBLLBBXBLBLBLBLBLBBXBLBLBB","LXBLBLBLXBLBXBLXBLBLBLXBLBLBLXB","BBXNLBNBBXNLBNBBXNLBNBBXNLBNBBX","XBXBXBXNBXBXBXXBXBXBXNBXBXBXXBX","BNXNXNXBNXNXNXBNXNXNXNNXNXNXBNX","XBNLNBXBLXBNBXXBNBXBLXBLBLBXBLX","XNBXXXXXNBXXXLXXLXLXLXNLXXXXXNB","BXBXBLXBXBXBLXBXBXBLXBXBXBXXBXB","BBXBLBLXBLBLBLXBXBNBXBBXBLBLXBX","XBXBXBXBBXBXBXBXBXBXBXBXBXBXBXB","LLLXLXLXLLXLXLLLLXLXLLLLXLXLXLL","NNLNNNLNLNLNLNNNLNNNLNLNLNXNLNL","XXBBXBBBXBBXBBXXBBXBBXXBBXBBXXB","LLLLLLLLLLLLXLLLLLLLLLLLLLXLLLL","XXXXXBXXXBXNLNLXBLBXNLXNLNLBNNX","LXBLBXBXNLLBXBNLBLBXXXNBXBXBLXB","NBXNXXNLXNLXXNLXXXXXNBXBLNLNBXB"];
+const R2=["LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL","NLXBLBLLLXBLBLNLXBLBLLLXBLBLNLX","LBBLBLBLLBBXBLBLBLBLBLBBXBLBLBB","LXBLBLBLXBLBXBLXBLBLBLXBLBLBLXB","BBXNLBNBBXNLBNBBXNLBNBBXNLBNBBX","XBXBXBXNBXBXBXXBXBXBXNBXBXBXXBX","BNXNXNXBNXNXNXBNXNXNXNNXNXNXBNX","XBNLNBXBLXBNBXXBNBXBLXBLBLBXBLX","XNBXXXXXNBXXXLXXLXLXLXNLXXXXXNB","BXBXBLXBXBXBLXBXBXBLXBXBXBXXBXB","BBXBLBLXBLBLBLXBXBNBXBBXBLBLXBX","XBXBXBXBBXBXBXBXBXBXBXBXBXBXBXB","LLLXLXLXLLXLXLLLLXLXLLLLXLXLXLL","NNLNNNLNLNLNLNNNLNNNLNLNLNXNLNL","XXBBXBBBXBBXBBXXBBXBBXXBBXBBXXB","LLLLLLLLLLLLXLLLLLLLLLLLLLXLLLL","XXXXXXBXXBXNLNLXBLBXNLXNLNLBNNX","LXBLBXBXNLLBXBNLBLBXXXNBXBXBLXB","NBXNXXNLXNLXXNLXXXXXNBXBLNLNBXB"];
 const S=R2.map(r=>r.split(""));
 const lab={L:"☀️ نهار",N:"🌙 ليل",B:"☀️🌙 نهار + ليل",X:"✖ إجازة"},sh={L:"نهار",N:"ليل",B:"نهار<br>+ ليل",X:"إجازة"};
 const wd=["الجمعة","السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس"];const dn=i=>wd[i%7];
@@ -36,4 +52,18 @@ const box=(t,a)=>`<div class="sec">${t} (${a.length})</div><div style="display:f
 const day=names.filter((_,i)=>'LB'.includes(S[i][k])),night=names.filter((_,i)=>'NB'.includes(S[i][k]));
 res.innerHTML=`<div style="font-size:16px;font-weight:700;margin:4px 0">${dn(k)} ${k+1} يناير 2027</div>`+box('☀️ نهار',day)+box('🌙 ليل',night);}
 q.oninput=show;show();
+
+</script>
+<script>
+const W=[["الأسبوع الأول (1 إلى 8 يناير)",[
+["الجمعة",1,"محمد أحمد","مريم"],["السبت",2,"إبراهيم محسن","إسراء"],["الأحد",3,"محمد أحمد","مريم"],["الإثنين",4,"إبراهيم محسن","مريم"],["الثلاثاء",5,"محمد أحمد","مريم"],["الأربعاء",6,"محمد أحمد","إبراهيم محسن"],["الخميس",7,"إبراهيم محسن","ولاء"],["الجمعة",8,"محمد أحمد","إسراء"]]],
+["الأسبوع الثاني (9 إلى 15 يناير)",[
+["السبت",9,"إبراهيم محسن","مريم"],["الأحد",10,"محمد أحمد","ولاء"],["الإثنين",11,"إبراهيم محسن","إسراء"],["الثلاثاء",12,"محمد أحمد","إبراهيم محسن"],["الأربعاء",13,"محمد أحمد","ولاء"],["الخميس",14,"إبراهيم محسن","مريم"],["الجمعة",15,"محمد أحمد","إسراء"]]]];
+const f=document.getElementById("f"),o=document.getElementById("o");
+[...new Set(W.flatMap(w=>w[1].flatMap(d=>[d[2],d[3]])))].forEach(n=>f.add(new Option(n,n)));
+function r(){const s=f.value;o.innerHTML=W.map(w=>{const ds=w[1].filter(d=>!s||d[2]==s||d[3]==s);return ds.length?`<h2>${w[0]}</h2>`+ds.map(d=>`<div class="ad"><div class="ah">${d[0]} ${d[1]}/1<small>يناير 2027</small></div><div class="an"><span class="${d[2]==s?'m':''}">${d[2]}</span><span class="${d[3]==s?'m':''}">${d[3]}</span></div></div>`).join(""):""}).join("")||"<p>لا يوجد</p>"}
+f.onchange=r;r();
+
+function tab(n){document.getElementById("p1").style.display=n==1?"":"none";document.getElementById("p2").style.display=n==2?"":"none";document.getElementById("b1").className=n==1?"on":"";document.getElementById("b2").className=n==2?"on":"";try{history.replaceState(null,"",n==2?"#anesthesia":"#duty")}catch(e){}}
+if(location.hash=="#anesthesia")tab(2);
 </script></body></html>
